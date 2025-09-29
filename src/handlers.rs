@@ -1,6 +1,6 @@
 use std::str::FromStr;
 
-use axum::{extract::{path, Path}, http::StatusCode, Json};
+use axum::{extract::{Path}, http::StatusCode, Json};
 use serde_json::{json, Value};
 use crate::state::{AddVechicle,Vechicle,VEHICLE_ARRAY};
 use uuid::Uuid;
@@ -62,7 +62,9 @@ pub async fn get_all_vehicle() -> (StatusCode,Json<Value>) {
 }
 
 
-pub async fn get_vehicle_by_id(Path(vehicle_id): Path<String>) -> (StatusCode,Vechicle) {
+
+#[axum::debug_handler]
+pub async fn get_vehicle_by_id(Path(vehicle_id): Path<String>) -> (StatusCode,Json<Value>) {
     let &(x,y,z,q) = VEHICLE_ARRAY.iter().find(|x| x.0.to_owned() == vehicle_id ).unwrap();
   
    let vehicle = Vechicle {
@@ -72,6 +74,6 @@ pub async fn get_vehicle_by_id(Path(vehicle_id): Path<String>) -> (StatusCode,Ve
     vechicle_price: q
    };
     
-    (StatusCode::OK,vehicle)
+    (StatusCode::OK,Json(json!(vehicle)))
     
 }
